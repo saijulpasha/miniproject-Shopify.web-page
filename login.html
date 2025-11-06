@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify.com</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f2f2f2, #e6f0ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    form {
+      background: #fff;
+      padding: 30px 40px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: left;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #444;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    input[type="submit"] {
+      background-color: #0078d4;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #005fa3;
+    }
+
+    h3 {
+      text-align: center;
+      color: #333;
+      margin: 20px 0 10px;
+    }
+
+    .secondary-btn {
+      background-color: #f1f1f1;
+      color: #333;
+      border: 1px solid #ccc;
+    }
+
+    .secondary-btn:hover {
+      background-color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <form action="profile.html" method="post">
+    <h1>Sign up here</h1>
+
+    <label for="name">Username</label>
+    <input type="text" id="name" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" required>
+
+    <label for="email">E-mail</label>
+    <input type="text" id="email" required>
+
+    <label for="number">Phone No</label>
+    <input type="number" id="number" required>
+
+    <input type="submit" value="Sign Up">
+
+    <h3>Already have an account?</h3>
+    <input type="submit" class="secondary-btn" value="Login">
+  </form>
+
+</body>
+</html>

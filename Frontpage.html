@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopEase — Modern Essentials</title>
+  <style>
+    /* ---------- RESET ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: #f5f7fb;
+      color: #1f2937;
+      line-height: 1.5;
+      padding: 30px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    /* ---------- CONTAINER ---------- */
+    .site {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(15,23,42,0.06);
+      overflow: hidden;
+    }
+
+    /* ---------- NAV ---------- */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      border-bottom: 1px solid #eef2f7;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75));
+      backdrop-filter: blur(4px);
+    }
+    .brand {
+      display:flex; gap:12px; align-items:center;
+    }
+    .brand .logo {
+      width:44px; height:44px; border-radius:8px; overflow:hidden; background:#111;
+      display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;
+    }
+    .brand h1 { font-size:18px; margin-left:4px; font-weight:600; color:#0f1724; }
+    .nav-links { display:flex; gap:18px; align-items:center; font-size:14px; color:#374151; }
+    .nav-links a:hover { color:#111827; text-decoration:underline; }
+    .cta {
+      background:#0f1724; color:#fff; padding:10px 14px; border-radius:8px; font-weight:600;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display:grid;
+      grid-template-columns: 1fr 520px;
+      gap: 30px;
+      align-items: center;
+      padding: 46px 48px;
+    }
+    .hero-left h2 { color:#0b1220; font-size:36px; line-height:1.05; margin-bottom:12px; }
+    .hero-left p { color:#475569; font-size:16px; margin-bottom:18px; }
+    .hero-cta { display:flex; gap:12px; align-items:center; }
+    .btn-primary { background:#0f1724; color:#fff; padding:12px 18px; border-radius:10px; font-weight:700; }
+    .btn-outline { border:1px solid #e6eef8; padding:10px 14px; border-radius:10px; color:#0f1724; background:transparent; }
+
+    .hero-right { border-radius:12px; overflow:hidden; box-shadow: 0 10px 30px rgba(2,6,23,0.08); }
+    .hero-right img { display:block; width:100%; height:100%; object-fit:cover; }
+
+    /* ---------- FEATURED PRODUCTS ---------- */
+    .section { padding: 42px 48px; }
+    .section h3 { font-size:20px; margin-bottom:18px; color:#0b1220; }
+    .grid {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+    }
+    .card {
+      background:#fff; border-radius:12px; padding:14px; border:1px solid #eef2f7;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .card img { border-radius:8px; width:100%; height:220px; object-fit:cover; }
+    .card .title { font-weight:600; font-size:15px; color:#0f1724; }
+    .card .price { color:#0f1724; font-weight:700; }
+    .card .meta { color:#6b7280; font-size:13px; }
+
+    .card .actions { margin-top:auto; display:flex; gap:8px; align-items:center; }
+    .btn-add { background:#06b6d4; color:#fff; padding:8px 12px; border-radius:8px; font-weight:700; border:none; cursor:pointer; }
+    .btn-view { background:transparent; color:#0f1724; padding:8px 12px; border-radius:8px; border:1px solid #eef2f7; }
+
+    /* ---------- ABOUT / TESTIMONIALS ---------- */
+    .two-col { display:grid; grid-template-columns: 1fr 1fr; gap:22px; align-items:start; }
+    .about { background: linear-gradient(180deg,#ffffff,#fbfdff); padding:20px; border-radius:12px; border:1px solid #eef2f7; }
+    .testimonial { background:#0f1724; color:#fff; padding:22px; border-radius:12px; }
+    .testimonial p { font-style:italic; margin-bottom:10px; }
+
+    /* ---------- NEWSLETTER ---------- */
+    .newsletter { display:flex; gap:12px; align-items:center; margin-top:14px; }
+    .newsletter input[type="email"] {
+      padding:12px 14px; border-radius:10px; border:1px solid #e6eef8; flex:1;
+    }
+    .newsletter button { padding:12px 16px; border-radius:10px; border:none; background:#0f1724; color:#fff; font-weight:700; }
+
+    /* ---------- FOOTER ---------- */
+    footer.site-footer {
+      background:#071026; color:#dbeafe; padding:28px 48px; border-top-left-radius:12px; border-top-right-radius:12px;
+      display:flex; gap:20px; justify-content:space-between; flex-wrap:wrap;
+    }
+    .footer-col { min-width:160px; }
+    .footer-col h4 { font-weight:700; margin-bottom:10px; color:#fff; }
+    .foot-links a { display:block; color:#c7d2fe; margin-bottom:8px; font-size:14px; }
+    .small { font-size:13px; color:#94a3b8; margin-top:8px; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding:28px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .site { margin: 10px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display:none; }
+      .grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      footer.site-footer { padding:20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site" role="main" aria-label="ShopEase homepage">
+
+    
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo">SE</div>
+        <h1>ShopEase</h1>
+      </div>
+      <div class="nav-links" aria-hidden="true">
+        <a href="#featured">Featured</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="cta" href="#featured">Shop Now</a>
+    </nav>
+
+    
+    <header class="hero" role="banner">
+      <div class="hero-left">
+        <h2>Modern essentials — designed for everyday comfort</h2>
+        <p>High-quality basics with a thoughtful fit. Premium fabrics, honest prices. Free shipping over $50.</p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#featured">Shop Featured</a>
+          <a class="btn-outline" href="#about">Learn More</a>
+        </div>
+
+        <div style="margin-top:18px;">
+          <strong>Popular categories:</strong>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="#featured" style="padding:6px 10px; border-radius:8px; background:#eef2ff; color:#0f1724; font-weight:600; font-size:13px;">T-Shirts</a>
+            <a href="#featured" style="padding:6px 10px; border-radius:8px; background:#fff7ed; color:#92400e; font-weight:600; font-size:13px;">Hoodies</a>
+            <a href="#featured" style="padding:6px 10px; border-radius:8px; background:#ecfeff; color:#075985; font-weight:600; font-size:13px;">Accessories</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1520975915724-7f4b0a1b5e5f?auto=format&fit=crop&w=900&q=80" alt="hero banner - product lifestyle">
+      </div>
+    </header>
+
+    
+    <section id="featured" class="section" aria-labelledby="featured-heading">
+      <h3 id="featured-heading">Featured Products</h3>
+      <div class="grid" role="list">
+        
+        <article class="card" role="listitem" aria-label="Classic Cotton T-Shirt">
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Classic Cotton T-Shirt">
+          <div class="title">Classic Cotton T-Shirt</div>
+          <div class="meta">Soft cotton, pre-shrunk</div>
+          <div class="price">$25.00</div>
+          <div class="actions">
+          
+            <a class="btn-add" href="/products/classic-cotton-tshirt">View</a>
+            <a class="btn-view" href="/products/classic-cotton-tshirt">Details</a>
+          </div>
+        </article>
+
+        
+        <article class="card" role="listitem" aria-label="Everyday Hoodie">
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80" alt="Everyday Hoodie">
+          <div class="title">Everyday Hoodie</div>
+          <div class="meta">Cozy & structured</div>
+          <div class="price">$48.00</div>
+          <div class="actions">
+            <a class="btn-add" href="/products/everyday-hoodie">View</a>
+            <a class="btn-view" href="/products/everyday-hoodie">Details</a>
+          </div>
+        </article>
+
+    
+        <article class="card" role="listitem" aria-label="Minimal Cap">
+          <img src="https://images.unsplash.com/photo-1585386959984-a4155227c6c6?auto=format&fit=crop&w=800&q=80" alt="Minimal Cap">
+          <div class="title">Minimal Cap</div>
+          <div class="meta">Adjustable, lightweight</div>
+          <div class="price">$18.00</div>
+          <div class="actions">
+            <a class="btn-add" href="/products/minimal-cap">View</a>
+            <a class="btn-view" href="/products/minimal-cap">Details</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section id="about" class="section">
+      <div class="two-col">
+        <div class="about">
+          <h3>About ShopEase</h3>
+          <p style="color:#475569; margin-top:8px;">
+            ShopEase crafts wardrobe essentials with attention to quality, fit and comfort.
+            We partner with trusted mills and keep our collections simple so that you can build a timeless wardrobe.
+          </p>
+          <ul style="margin-top:12px; color:#475569;">
+            <li>Thoughtfully sourced materials</li>
+            <li>Free shipping over $50</li>
+            <li>30-day easy returns</li>
+          </ul>
+
+          <div style="margin-top:14px;">
+            <strong>Our promise</strong>
+            <p class="small" style="margin-top:6px;">Sustainable choices where possible and honest pricing — always.</p>
+          </div>
+        </div>
+
+        <aside class="testimonial" aria-label="Customer testimonial">
+          <h3 style="color:#fff;">What customers say</h3>
+          <p>"Fantastic fit, superb fabric — I wear the tee every week. Shipping was fast too!"</p>
+          <p style="font-weight:700; margin-top:8px;">— A. Khanna</p>
+          <hr style="border:none; height:1px; background:rgba(255,255,255,0.06); margin:12px 0;">
+          <p style="font-size:14px; color:#d1d5db;">Want to be featured? Email us your review at <a href="mailto:reviews@shopease.example" style="color:#a5f3fc;">reviews@shopease.example</a></p>
+        </aside>
+      </div>
+    </section>
+
+    
+    <section class="section" aria-label="newsletter">
+      <h3>Join the list — get 10% off your first order</h3>
+      <form class="newsletter" action="/contact#newsletter" method="post">
+        <input type="email" name="email" placeholder="Enter your email" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="small" style="margin-top:10px;">We respect your privacy. Unsubscribe anytime.</p>
+    </section>
+
+    
+    <section id="contact" class="section" style="padding-bottom:36px;">
+      <h3>Contact</h3>
+      <div style="display:flex; gap:18px; flex-wrap:wrap; margin-top:12px;">
+        <div style="min-width:220px; background:#fff; border:1px solid #eef2f7; padding:14px; border-radius:10px;">
+          <strong>Email</strong>
+          <div class="small" style="margin-top:6px;"><a href="mailto:support@shopease.example">support@shopease.example</a></div>
+        </div>
+        <div style="min-width:220px; background:#fff; border:1px solid #eef2f7; padding:14px; border-radius:10px;">
+          <strong>Phone</strong>
+          <div class="small" style="margin-top:6px;">+1 (555) 123-4567</div>
+        </div>
+        <div style="min-width:220px; background:#fff; border:1px solid #eef2f7; padding:14px; border-radius:10px;">
+          <strong>Visit</strong>
+          <div class="small" style="margin-top:6px;"><a href="/pages/contact">Contact page</a></div>
+        </div>
+      </div>
+    </section>
+
+  
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-col">
+        <h4>ShopEase</h4>
+        <div class="small">Modern essentials, honest prices. © <time datetime="2025">2025</time></div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <div class="foot-links">
+          <a href="/collections/all">All products</a>
+          <a href="/collections/new">New arrivals</a>
+          <a href="/collections/best-sellers">Best sellers</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <div class="foot-links">
+          <a href="/pages/shipping">Shipping</a>
+          <a href="/pages/returns">Returns</a>
+          <a href="/pages/faq">FAQ</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <div class="foot-links">
+          <a href="https://instagram.com">Instagram</a>
+          <a href="https://facebook.com">Facebook</a>
+          <a href="https://twitter.com">Twitter</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

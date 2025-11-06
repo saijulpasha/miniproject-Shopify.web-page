@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Shopify</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #d9f3ff, #ffffff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    form {
+      background-color: #e0ffff;
+      border: 2px solid #00bcd4;
+      border-radius: 12px;
+      padding: 25px 40px;
+      width: 340px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    h1 {
+      text-align: center;
+      color: #007b9e;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    textarea {
+      height: 60px;
+      resize: none;
+    }
+
+    .gender-group {
+      margin-bottom: 15px;
+    }
+
+    .gender-group label {
+      margin-right: 10px;
+      font-weight: normal;
+    }
+
+    input[type="radio"] {
+      margin-right: 5px;
+    }
+
+    input[type="submit"] {
+      background-color: #0078d4;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px;
+      width: 100%;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #005fa3;
+    }
+
+  </style>
+</head>
+<body>
+
+  <form action="Frontpage.html" method="post">
+    <h1>Profile Shopify</h1>
+
+    <label for="name">Username</label>
+    <input type="text" id="name" required>
+
+    <label for="password">User Password</label>
+    <input type="password" id="password" required>
+
+    <label for="email">E-mail</label>
+    <input type="text" id="email" required>
+
+    <label for="number">Phone No</label>
+    <input type="number" id="number" required>
+
+    <label for="address">Address</label>
+    <textarea id="address" required></textarea>
+
+    <div class="gender-group">
+      <label>Gender:</label>
+      <input type="radio" name="Gender" id="male">
+      <label for="male">Male</label>
+
+      <input type="radio" name="Gender" id="female">
+      <label for="female">Female</label>
+
+      <input type="radio" name="Gender" id="other">
+      <label for="other">Other</label>
+    </div>
+
+    <input type="submit" value="Log In">
+  </form>
+
+</body>
+</html>
